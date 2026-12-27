@@ -3,7 +3,7 @@
   To put a new version online: change VERSION here and in js/version.js, and keep FILES complete.
   Workout history is never stored here, so replacing these files cannot touch it.
 */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const MINE = 'kettlebell-app-', NAME = MINE + VERSION;
 const FILES = [
   './',
