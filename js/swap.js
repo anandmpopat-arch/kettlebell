@@ -13,7 +13,7 @@ export const choiceRow = (it, n, extra = '') => h`<button class="pick" data-do="
   live = during a workout, when the time no longer has to match exactly
 */
 export function swapSheet(state, w, index, { live = false, onPick }) {
-  const old = w.items[index], options = swapChoices(state, w, index, { ignoreTime: live }).slice(0, 8), place = planPlace(state, w, index);
+  const old = w.items[index], options = swapChoices(state, w, index, { ignoreTime: live }).slice(0, 12), place = planPlace(state, w, index);
   let chosen = null;
   const listHtml = () => options.length
     ? h`<p>Every choice here is safe for you today and fits the workout.</p><div class="picks">${options.map((o, n) => choiceRow(o, n))}</div>`

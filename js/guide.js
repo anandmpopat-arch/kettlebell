@@ -16,7 +16,7 @@ const still = (id, t, opts, caption, name) => h`<figure><div class="pic">${raw(d
 /* the moving picture first, then start and finish with the direction of movement */
 export function pictures(id, name) {
   const m = MOVES[id], box = frameFor(id), wide = box[2] / box[3] > 1.45, stills = (m.panels || [[0, 'Start'], [1, 'Finish']]).map(([t, label, arrows], i) => still(id, t, { arrow: arrows || i === 0 }, label, name));
-  if (m.above) stills.push(still(id, m.above.t, m.above, 'From above', name));
+  if (m.above) stills.push(still(id, m.above.t, m.above, m.above.caption || 'From above', name));
   return h`<div class="pics ${wide ? 'wide' : ''} n${stills.length}">
     <figure class="moving"><div class="pic"><svg data-play="${id}" role="img" aria-label="${name}: slow movement"></svg></div></figure>${stills}</div>
     <p class="foot">${raw(footSvg(footKind(id)))}<span>${FOOT_TEXT[footKind(id)]}</span></p>`;

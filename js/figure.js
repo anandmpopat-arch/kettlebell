@@ -43,11 +43,16 @@ export const tilt = (F, deg) => {
   const c = cos(rad(deg)), s = sin(rad(deg));
   return { l: F.l, u: add(mul(F.u, c), mul(F.f, s)), f: sub(mul(F.f, c), mul(F.u, s)) };
 };
+/* roll round the line of the spine: the front turns towards the left */
+export const roll = (F, deg) => {
+  const c = cos(rad(deg)), s = sin(rad(deg));
+  return { u: F.u, f: add(mul(F.f, c), mul(F.l, s)), l: sub(mul(F.l, c), mul(F.f, s)) };
+};
 export const place = (o, F, v) =>
   add(o, add(add(mul(F.f, v[0]), mul(F.l, v[1])), mul(F.u, v[2])));
 
 /* Two fixed-length bones reaching from a to c. "miss" is how far short they fall. */
-function reach(a, c, l1, l2, pole) {
+export function reach(a, c, l1, l2, pole) {
   let v = sub(c, a), d = len(v), miss = 0;
   const most = l1 + l2 - 0.02;
   if (d > most) { miss = d - most; c = add(a, mul(v, most / d)); v = sub(c, a); d = most; }
@@ -117,12 +122,14 @@ function makeArm(side, shoulder, C, s) {
 }
 
 /*
-  p = { pelvis, frame, lean, spine, head, girdle, legs:{R,L}, arms:{R,L} }
+  p = { pelvis, frame, lean, twist, spine, head, girdle, legs:{R,L}, arms:{R,L} }
   lean  0 = upright, 90 = face down, -90 = face up
+  twist turns the hips and legs while the chest stays where it is
 */
 export function makeBody(p) {
-  const F = tilt(p.frame || UPRIGHT, p.lean || 0);
-  const C = tilt(F, p.spine || 0);
+  const T = tilt(p.frame || UPRIGHT, p.lean || 0);
+  const F = p.twist ? roll(T, p.twist) : T;
+  const C = tilt(T, p.spine || 0);
   const waist = add(p.pelvis, mul(F.u, LIMBS.trunk * 0.4));
   const top = add(waist, mul(C.u, LIMBS.trunk * 0.6));
   const g = p.girdle || {};
@@ -496,9 +503,10 @@ export function angleSvg(cam, { at, a, b, size = 26, text }) {
 
 /* ---------- putting a scene together ---------- */
 
-export function drawBody(cam, b, { cuffs = {}, bias = {} } = {}) {
+/* the side that is further away is drawn a little darker, unless even is set */
+export function drawBody(cam, b, { cuffs = {}, bias = {}, even = false } = {}) {
   const other = { R: 'L', L: 'R' };
-  const isFar = (part, joint, s) => cam.to(b[part][s][joint])[2] - cam.to(b[part][other[s]][joint])[2] > 5;
+  const isFar = (part, joint, s) => !even && cam.to(b[part][s][joint])[2] - cam.to(b[part][other[s]][joint])[2] > 5;
   const out = [torsoGroup(cam, b, bias.torso || 0), ...headGroups(cam, b)];
   for (const s of ['R', 'L']) {
     out.push(legGroup(cam, b.legs[s], isFar('legs', 'hip', s), cuffs[s], bias['leg' + s] || 0));

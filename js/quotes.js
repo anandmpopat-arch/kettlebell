@@ -33,5 +33,15 @@ export const QUOTES = [
   { quote: "Keep the faculty of effort alive in you by a little gratuitous exercise every day.", name: "William James" },
   { quote: "A task once begun is half done.", name: "Proverb, quoted by Seneca" },
   { quote: "Do the thing, and you shall have the power.", name: "Ralph Waldo Emerson" },
-  { quote: "The beginning is the most important part of any work.", name: "Plato" }
+  { quote: "The beginning is the most important part of any work.", name: "Plato" },
+  { quote: "To climb steep hills requires slow pace at first.", name: "William Shakespeare" },
+  { quote: "Papo kwa papo kamba hukata jiwe.", meaning: "Rubbing again and again, a rope cuts through stone.", name: "Swahili proverb" },
+  { quote: "We never know how high we are till we are called to rise.", name: "Emily Dickinson" },
+  { quote: "Health can never be divorced from strength.", name: "George Hackenschmidt" },
+  { quote: "We are what we repeatedly do. Excellence, then, is not an act but a habit.", name: "Will Durant" },
+  { quote: "Exercise dissipates tension, and tension is the enemy of serenity.", name: "Nelson Mandela" },
+  { quote: "Mchumia juani hulia kivulini.", meaning: "Whoever works in the sun will eat in the shade.", name: "Swahili proverb" },
+  { quote: "All things are difficult, before they are easy.", name: "Proverb, collected by Thomas Fuller" },
+  { quote: "Physical fitness is the first requisite of happiness.", name: "Joseph Pilates" },
+  { quote: "No human is limited.", name: "Eliud Kipchoge" }
 ];

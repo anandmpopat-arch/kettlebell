@@ -5,7 +5,7 @@
   so feet stay planted and hands stay on the handle all the way through.
 */
 import {
-  LIMBS, add, sub, mul, unit, mix, swing, place, tilt, frameOf, UPRIGHT, rad, dot, len,
+  LIMBS, add, sub, mul, unit, mix, swing, place, tilt, frameOf, UPRIGHT, rad, dot, len, reach,
   makeBody, camera, drawBody, stack, bellGroup, dumbbellGroup, bandGroup, thighBandGroups,
   rollGroup, padGroup, matSvg, wallSvg, backWallSvg, postSvg, weightPad, arrowSvg, angleSvg, guideSvg
 } from './figure.js';
@@ -196,6 +196,37 @@ MOVES['seated-leg-lift'] = {
   arrows: [{ of: s => s.b.legs.R.ankle, shift: [20, 0], from: 0, to: 1.25 }]
 };
 
+/* one kettlebell at one side, like a suitcase; the other arm is free */
+function suitcase(p, x, y, free) {
+  const b0 = makeBody({ ...p, arms: { R: REST, L: REST } }), g = [x, -y, dangle(b0, x, y)];
+  const b = makeBody({ ...p, arms: { R: { grip: g, pole: [-1, 0.2, 0] }, L: free(b0, g) } }), k = hang(g, [1, 0, 0]);
+  return { b, bells: [k], loads: [{ at: k.c, kg: 12 }] };
+}
+
+MOVES['suitcase-squat'] = {
+  view: { az: 28, el: 9 }, mat: [-48, 48, -42, 34], pads: FLAT, foot: 'flat',
+  pose: t => suitcase({
+    pelvis: mix([-1, 0, 88.2], [-20, 0, 56], t), lean: mix(1, 31, t), head: mix(0, -14, t), legs: feet(0, 13, 12)
+  }, mix(1.5, 7, t), 28, () => ({ up: swing([0.08, 0.16, -1], [0.66, 0.26, -0.72], t), fore: swing([0.14, 0.1, -1], [0.9, 0.1, -0.42], t) })),
+  arrows: [{ of: s => s.b.pelvis, shift: [-30, 0] }]
+};
+
+/* lying on the back with the band round the middle of one foot */
+MOVES['band-leg-press'] = {
+  view: { az: 14, el: 13 }, mat: [-86, 98, -34, 34], foot: 'arch-one',
+  pose: t => {
+    const ankle = mix([34, -8.5, 47], [64, -8.5, 61.5], t);
+    const arm = { up: [-0.16, 0.36, -0.92], fore: [0.92, -0.02, -0.4], fist: true };
+    const b = makeBody({ ...BACK, head: 0, legs: { R: { ankle, pole: [-0.5, 0, 1], plantar: 0 }, L: BENT_LEG }, arms: { R: arm, L: arm } });
+    const f = b.legs.R, edge = k => add(f.ankle, add(add(mul(f.toeDir, 3.5), mul(f.dorsal, -7.6)), [0, 4.2 * k, 0]));
+    return { b, bands: [
+      { points: [b.arms.R.hand, edge(-1)], width: 3, bias: -12 },
+      { points: [b.arms.L.hand, edge(1)], width: 3, bias: 14 },
+      { points: [edge(-1), edge(1)], width: 5, bias: -6 }] };
+  },
+  arrows: [{ of: s => s.b.legs.R.ankle, shift: [4, -26], from: 0, to: 1.1, straight: true }]
+};
+
 /* ---------- hamstrings and glutes ---------- */
 
 const deadliftPose = two => t => hinge({
@@ -227,6 +258,24 @@ MOVES['romanian-deadlift-staggered'] = {
     legs: { R: { foot: [8, -10], yaw: 7 }, L: { foot: [-7, 10], yaw: 7 } }
   }, mix(18, 23.5, t), false),
   arrows: [{ of: s => s.b.pelvis, shift: [-22, 4], from: 0, to: 1.15 }]
+};
+
+MOVES['suitcase-deadlift'] = {
+  view: { az: 42, el: 11 }, mat: [-52, 48, -42, 36], pads: FLAT, foot: 'flat',
+  pose: t => suitcase({
+    pelvis: mix([-25, 0, 59.6], [-1, 0, 88.4], t), lean: mix(60, 0, t), head: mix(-32, 0, t), legs: feet(0, 10, 8)
+  }, mix(4, 3, t), 25, (b0, g) => ({ wrist: [g[0], 24, g[2] + 7.6], fingers: [0.05, 0, -1], pole: [-0.6, 0.5, -0.2] })),
+  arrows: [{ of: s => s.b.pelvis, shift: [-26, 0] }]
+};
+
+/* hips move back over the shins, knees and tops of the feet stay on the mat */
+MOVES['kneeling-hip-hinge'] = {
+  view: { az: 16, el: 9 }, mat: [-72, 42, -30, 30], foot: 'laces',
+  pose: t => {
+    const a = rad(mix(0, 50, t));
+    return withGoblet({ pelvis: [-LIMBS.thigh * sin(a), 0, KNEE + LIMBS.thigh * cos(a)], lean: mix(0, 44, t), head: mix(0, -22, t), legs: SHINS });
+  },
+  arrows: [{ of: s => s.b.pelvis, shift: [-24, -6], from: 0.05, to: 1 }]
 };
 
 MOVES['single-leg-rdl-wall'] = {
@@ -314,6 +363,15 @@ MOVES['leg-curl'] = {
     arms: { R: SIDE_ARM_DOWN, L: SIDE_ARM_DOWN } }),
     padsUnder: [{ c: [77, 0, 2.4], size: [8, 11, 2.4], bias: 6 }] }),
   arrows: [{ of: s => s.b.legs.R.ankle, shift: [-10, -10] }]
+};
+
+MOVES['face-down-leg-lift'] = {
+  view: { az: 12, el: 12 }, mat: [-100, 88, -30, 30], foot: 'laces', cuffs: { R: true },
+  pose: t => ({ b: makeBody({ ...FACE_DOWN, head: -14,
+    legs: { R: { flex: mix(3.6, -14, t), knee: mix(5, 1, t), plantar: mix(76, 52, t) }, L: { flex: 3.6, knee: 5, plantar: 76 } },
+    arms: { R: SIDE_ARM_DOWN, L: SIDE_ARM_DOWN } }),
+    padsUnder: [{ c: [77, 0, 2.4], size: [8, 11, 2.4], bias: 6 }] }),
+  arrows: [{ of: s => s.b.legs.R.ankle, shift: [-20, 0], from: 0, to: 1.05 }]
 };
 
 /* lying on one side, facing the reader */
@@ -411,6 +469,24 @@ MOVES['seated-band-row'] = {
   arrows: [{ of: s => s.b.arms.R.hand, shift: [6, -25], from: 0, to: 0.66, straight: true }]
 };
 
+/* the same place and band, one arm at a time, while the chest stays square */
+MOVES['one-arm-band-row'] = {
+  view: { az: 20, el: 13 }, mat: [-34, 102, -36, 36], foot: 'arch',
+  pose: t => {
+    const leg = k => ({ ankle: [73, 9 * k, 9], pole: [0, 0, 1], plantar: 0 }), p = { pelvis: [0, 0, 10], lean: 0, head: 0, legs: { R: leg(-1), L: leg(1) } };
+    const l = makeBody({ ...p, arms: { R: REST, L: REST } }).legs.L, th = unit(sub(l.knee, l.hip)), n = unit([-th[2], 0, th[0]]);
+    const b = makeBody({ ...p, arms: {
+      R: { grip: mix([56.5, -8, 37], [15, -19.5, 33], t), pole: [-1, 0.15, -0.6] },
+      L: { wrist: add(mix(l.hip, l.knee, 0.72), mul(n, 8.2)), fingers: th, pole: [-0.5, 0.7, -0.6] } } });
+    const edge = k => { const f = b.legs[k < 0 ? 'R' : 'L']; return add(f.ankle, add(add(mul(f.toeDir, 3.5), mul(f.dorsal, -7.6)), [0, 4.2 * k, 0])); };
+    return { b, bands: [
+      { points: [b.arms.R.hand, edge(-1)], width: 3, bias: -30 },
+      { points: [b.arms.R.hand, edge(1)], width: 3, bias: 12 },
+      { points: [edge(-1), edge(1)], width: 5, bias: 14 }] };
+  },
+  arrows: [{ of: s => s.b.arms.R.hand, shift: [6, -25], from: 0, to: 0.66, straight: true }]
+};
+
 /* ---------- push ---------- */
 
 MOVES['floor-press'] = {
@@ -459,6 +535,25 @@ MOVES['band-floor-press'] = {
   arrows: [{ of: s => s.b.arms.R.hand, shift: [17, 2], from: 0.35, to: 1.1 }]
 };
 
+/* sitting tall, the band flat across the back and under the arms */
+MOVES['seated-band-press'] = {
+  view: { az: 26, el: 12 }, mat: [-34, 106, -40, 40], foot: 'none',
+  above: { t: 0, caption: 'From the front', view: { az: 66, el: 13 }, angle: s => ({ at: s.b.arms.R.shoulder, a: [0, 0, -1], b: sub(s.b.arms.R.elbow, s.b.arms.R.shoulder), text: '45°' }) },
+  pose: t => {
+    const top = add(SEATED.pelvis, [0, 0, LIMBS.trunk]);
+    const arm = k => {
+      const s = add(top, [0, LIMBS.shoulder * k, 0]), e = add(s, mul(unit([-0.24, 0.69 * k, -0.69]), LIMBS.upperArm));
+      return { grip: mix(add(e, [31.8, -2.5 * k, 2]), add(s, [60.4, -6 * k, -7]), t), pole: [-0.3, 0.7, -0.7] };
+    };
+    const b = makeBody({ ...SEATED, arms: { R: arm(-1), L: arm(1) } });
+    const on = (x, y) => place(b.top, b.C, [x, y, -15]);
+    return { b, bands: [
+      { points: [b.arms.R.hand, on(4, -18.6), on(-6, -16), on(-10.2, -8)], width: 3.4, bias: -9 },
+      { points: [b.arms.L.hand, on(4, 18.6), on(-6, 16), on(-10.2, 8), on(-10.2, -8)], width: 3.4, bias: 22 }] };
+  },
+  arrows: [{ of: s => s.b.arms.R.hand, shift: [2, -15], from: 0, to: 1, straight: true }]
+};
+
 MOVES['knee-push-up'] = {
   line: 'always',
   view: { az: 18, el: 13 }, mat: [-70, 128, -36, 36], foot: 'laces',
@@ -493,6 +588,38 @@ MOVES['knee-plank'] = {
     return { b: makeBody({ pelvis: hip, lean: 90 - beta * 180 / PI, head: -4, legs: SHINS, arms: { R: arm(-1), L: arm(1) } }) };
   },
   arrows: [{ of: s => s.b.pelvis, shift: [-2, -26], from: -0.5, to: 1.9 }]
+};
+
+/*
+  On one side, propped on the forearm. The lower knee and the elbow stay where they are; the thighs lift,
+  and the trunk turns until the shoulder is an upper arm's length from the elbow.
+*/
+MOVES['side-plank-lift'] = {
+  line: 'end', along: b => [b.top, b.pelvis, mix(b.legs.R.knee, b.legs.L.knee, 0.5)],
+  view: { az: 26, el: 18 }, mat: [-88, 62, -44, 58], foot: 'none',
+  pose: t => {
+    const K = [41, 0, 5.2], E = [-45.3, 0, 3.7], a = rad(mix(6, 24, t)), H = [K[0] - LIMBS.thigh * cos(a), 0, K[2] + LIMBS.thigh * sin(a)];
+    const S = reach(H, E, Math.hypot(LIMBS.trunk, LIMBS.shoulder - LIMBS.hip), LIMBS.upperArm, UP).mid, d = sub(S, H);
+    const w = Math.atan2(d[2], -d[0]) + Math.atan2(LIMBS.shoulder - LIMBS.hip, LIMBS.trunk), F = frameOf([0, -1, 0], [-cos(w), 0, sin(w)]);
+    const leg = (z, hip) => { const foot = [K[0], 40.8, 4.4 + z]; return { ankle: foot, pole: sub(add(K, [0, 0, z]), mix(hip, foot, 0.5)), plantar: 30 }; };
+    const pelvis = add(H, mul(F.l, LIMBS.hip));
+    return { b: makeBody({ frame: F, pelvis, lean: 0, head: 0,
+      legs: { R: leg(0, H), L: leg(10.6, add(H, mul(F.l, 2 * LIMBS.hip))) },
+      arms: { R: { wrist: add(E, [-13, -21.2, 0]), fingers: [-0.52, -0.85, 0], poleWorld: [0, 1, -1] },
+        L: { wrist: add(pelvis, add(mul(F.l, 17), mul(F.u, 3))), fingers: add(mul(F.u, -1), mul(F.f, 0.35)), pole: [0.5, 1, 0] } } }) };
+  },
+  arrows: [{ of: s => s.b.pelvis, shift: [0, -30], from: 0, to: 1.4, straight: true }]
+};
+
+/* on the back with hips and knees bent to 90 degrees; the hips roll and the knees go with them, one side and then the other */
+MOVES['knee-drops'] = {
+  view: { az: 100, el: 56 }, mat: [-88, 34, -58, 58], foot: 'none', steps: [0, 1, 0, -1, 0], even: true,
+  panels: [[0, 'Start'], [1, 'One side'], [-1, 'Other side']],
+  pose: t => {
+    const arm = { up: [-0.21, 0.68, -0.7], fore: [-0.03, 0.72, -0.69] }, leg = { flex: 92, out: 0, knee: 90, plantar: 0 }, rise = 1.6 * Math.abs(t);
+    return { b: makeBody({ ...BACK, pelvis: [0, 0, BACK.pelvis[2] + rise], lean: BACK.lean - asin(rise / LIMBS.trunk) * 180 / PI, twist: -34 * t, head: 0, legs: { R: leg, L: leg }, arms: { R: arm, L: arm } }) };
+  },
+  arrows: [{ of: s => mix(s.b.legs.R.knee, s.b.legs.L.knee, 0.5), shift: [0, -16], from: 0, to: 1.1 }]
 };
 
 /* ---------- shoulder health ---------- */
@@ -574,6 +701,20 @@ MOVES['side-lying-external-rotation'] = {
   arrows: [{ of: s => s.b.arms.R.hand, shift: [15, 0], from: 0, to: 1 }]
 };
 
+/* the top arm goes from in front of the chest to pointing at the ceiling, always a little below the shoulder line */
+MOVES['side-lying-reverse-fly'] = {
+  view: { az: -24, el: 17 }, mat: [-70, 92, -72, 26], foot: 'none',
+  pose: t => {
+    const b = makeBody({ frame: onSide(true), pelvis: [0, 0, 16.6], lean: 0, head: 0,
+      girdle: { L: [7, -7.5, 0] },
+      legs: { R: { flex: 42, out: -2, knee: 74, plantar: 10 }, L: { flex: 42, out: 3, knee: 74, plantar: 10 } },
+      arms: { L: LOWER_ARM, R: { up: swing([0.93, -0.28, -0.24], [0.06, 0.96, -0.26], t), fore: swing([0.93, -0.32, -0.2], [0.26, 0.94, -0.22], t), fist: true } } });
+    return { b, dumbbells: [{ c: b.arms.R.hand, s: [1, 0, 0], bias: -2 }],
+      padsUnder: [{ c: [70, 0, 4.6], size: [11, 11, 4.6], bias: 8 }] };
+  },
+  arrows: [{ of: s => s.b.arms.R.hand, shift: [-17, 0], from: 0.32, to: 1 }]
+};
+
 MOVES['face-down-squeeze'] = {
   view: { az: 14, el: 14 }, mat: [-100, 88, -34, 34], foot: 'laces',
   pose: t => {
@@ -616,13 +757,13 @@ export function scene(id, t) {
   return { ...s, m };
 }
 
-/* kit = { bells: [kg, ...], ankle, band } leaves out anything that is not being used and writes the weight on each ball */
+/* kit = { bells: [kg, ...], ankle, dumbbell, band } leaves out anything that is not being used and writes the weight on each ball */
 const bareHanded = kit => kit && !kit.bells?.length;
 function groupsFor(id, t, cam, kit) {
   const m = MOVES[id], s = (bareHanded(kit) && m.bare || m.pose)(t);
-  const g = drawBody(cam, s.b, { cuffs: kit && !kit.ankle ? {} : s.cuffs || m.cuffs, bias: s.bias || m.bias });
+  const g = drawBody(cam, s.b, { cuffs: kit && !kit.ankle ? {} : s.cuffs || m.cuffs, bias: s.bias || m.bias, even: m.even });
   if (!bareHanded(kit)) (s.bells || []).forEach((k, i) => g.push(bellGroup(cam, kit ? { ...k, label: kit.bells[i] ?? kit.bells[0] } : k)));
-  for (const k of s.dumbbells || []) g.push(dumbbellGroup(cam, k));
+  if (!(kit && !kit.dumbbell)) for (const k of s.dumbbells || []) g.push(dumbbellGroup(cam, k));
   for (const k of s.bands || []) g.push(bandGroup(cam, k.points, k));
   if (s.thighBand && !(kit && !kit.band)) g.push(...thighBandGroups(cam, s.b));
   for (const k of s.rolls || []) g.push(rollGroup(cam, k));
@@ -665,7 +806,7 @@ export function measureFrame(id, view) {
   const m = MOVES[id], v = view || m.view, cam = camera(v.az, v.el);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   const eat = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
-  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+  for (const t of new Set([0, 0.25, 0.5, 0.75, 1, ...(m.steps || [])])) {
     const { g } = groupsFor(id, t, cam);
     for (const k of g) {
       for (const d of k.svg.matchAll(/ d="([^"]+)"/g)) {
@@ -701,7 +842,7 @@ export function drawInner(id, t, { arrow = false, view, angle, kit, flip = false
   const m = MOVES[id], v = view || m.view, cam = camera(v.az, v.el);
   const { s, g } = groupsFor(id, t, cam, kit);
   const arr = arrow ? arrowPaths(id, cam, Array.isArray(arrow) ? arrow : null).map(p => arrowSvg(p)).join('') : '';
-  const line = m.line && !view && (m.line === 'always' || t > 0.93) ? guideSvg(cam, lineOf(s.b, m.lineSide || 'R')) : '';
+  const line = m.line && !view && (m.line === 'always' || t > 0.93) ? guideSvg(cam, m.along ? m.along(s.b) : lineOf(s.b, m.lineSide || 'R')) : '';
   const svg = backdrop(m, cam) + matSvg(cam, m.mat) + stack(g) + line + arr + (angle ? angleSvg(cam, angle(s)) : '');
   return flip ? mirrored(svg, frameFor(id, view)) : svg;
 }

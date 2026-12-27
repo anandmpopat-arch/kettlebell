@@ -19,11 +19,11 @@ export const drawingOf = it => { const x = byId[it.id]; return x.twoBells && rea
 /* what to show in the drawing. hands = { R, L } when two kettlebells are held. */
 export function pictureOpts(it, { hands, side } = {}) {
   const l = readLoad(it.load), id = drawingOf(it);
-  return { kit: { bells: hands ? [hands.R, hands.L] : l.bells, ankle: l.ankle, band: l.mini }, flip: flipFor(id, side) };
+  return { kit: { bells: hands ? [hands.R, hands.L] : l.bells, ankle: l.ankle, dumbbell: l.dumbbell, band: l.mini }, flip: flipFor(id, side) };
 }
 
 /* the moment in each movement that is easiest to recognise in a small picture */
-const BEST = { deadlift: 0.25, 'deadlift-two': 0.25, 'floor-press': 0.9, 'two-hand-floor-press': 0.9, 'band-floor-press': 0.9, 'dead-bug': 1, 'side-lying-external-rotation': 0.85 };
+const BEST = { deadlift: 0.25, 'deadlift-two': 0.25, 'suitcase-deadlift': 0.25, 'floor-press': 0.9, 'two-hand-floor-press': 0.9, 'band-floor-press': 0.9, 'dead-bug': 1, 'side-lying-external-rotation': 0.85 };
 const drawn = new Map();        /* small pictures are drawn once and kept, so lists open quickly */
 function small(id, opts) {
   const key = id + JSON.stringify(opts);

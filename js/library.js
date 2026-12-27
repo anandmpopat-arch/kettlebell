@@ -289,6 +289,61 @@ export const LIBRARY = [
     easier: 'Take the ankle weight off, or do the lying straight-leg raise.',
     harder: 'Lower for 3 seconds, then hold for 2 seconds at the top, then build up to 15 reps.'
   },
+  {
+    id: 'suitcase-squat', name: 'Suitcase squat', group: 'quads', position: 'standing', load: 'bell', needs: ['bell'],
+    sides: 2, reps: [8, 12], areas: { feet: 2, shoulders: 1, knees: 2 },
+    ladder: ['slow', 'pause', 'half'], video: 'suitcase squat one kettlebell at side technique',
+    setup: [
+      'Stand the kettlebell on the floor beside one foot.',
+      'Push your hips back, bend your knees and pick it up with a flat back.',
+      'Stand tall with your feet hip-width apart. The kettlebell hangs by your side like a suitcase, and your other arm is free.'
+    ],
+    steps: [
+      'Sit your hips back and down, keeping both shoulders level.',
+      'Go only as low as your knees stay pain-free, and use that same depth every time.',
+      'Push the floor away through your heels and mid-foot to stand.',
+      'Finish your reps, put the kettlebell down quietly, then swap hands.'
+    ],
+    feel: 'The front of your thighs and your glutes. The side of your waist away from the kettlebell works to keep you upright.',
+    breathe: 'Breathe in on the way down and out as you stand.',
+    cues: ['Both shoulders level', 'Heels heavy', 'Knees follow your second and third toes'],
+    mistakes: ['Leaning over to one side', 'Standing more on one foot than the other', 'Knees dropping inwards', 'Shrugging the shoulder that holds the weight'],
+    protect: {
+      feet: 'Share your weight evenly between both feet, on your heels and mid-foot.',
+      shoulders: 'Let the arm hang straight, with that shoulder away from your ear.',
+      knees: 'Stop above any depth that hurts, and keep your feet only slightly turned out.'
+    },
+    easier: 'Use a lighter kettlebell or squat less deep.',
+    harder: 'Lower for 3 seconds, then add a pause at the bottom, then do 1.5 reps.'
+  },
+  {
+    id: 'band-leg-press', name: 'Band leg press', group: 'quads', position: 'lying', load: 'band', needs: ['mat', 'long-band'],
+    sides: 2, reps: [10, 20], areas: { feet: 1, shoulders: 1, knees: 1 },
+    ladder: ['slow', 'pause'], video: 'lying resistance band leg press technique',
+    setup: [
+      'Check the band for small tears, and keep your shoes on.',
+      'Lie on your back with your knees bent. Loop the middle of the long band under the arch of one shoe, never round the front of your foot.',
+      'Hold one end in each hand above your waist, with your elbows on the mat.',
+      'Bring that knee up over your hip with your toes pulled up. Tug gently to check that the band cannot slip off.'
+    ],
+    steps: [
+      'Push your heel up and away from you until your leg is almost straight.',
+      'Pause for a second, without locking your knee.',
+      'Bend your knee slowly until it is back over your hip.',
+      'Finish your reps, then move the band to your other foot.'
+    ],
+    feel: 'The front of your thigh, and your glute.',
+    breathe: 'Breathe out as you push and in as you return.',
+    cues: ['Push through your heel', 'Toes pulled up', 'Lower back stays on the mat'],
+    mistakes: ['Band creeping towards your toes', 'Letting the band pull your knee back fast', 'Knee dropping inwards', 'Letting go of an end while the band is tight'],
+    protect: {
+      feet: 'The band presses only on the arch of your shoe. If that bothers your foot, do the lying straight-leg raise instead.',
+      shoulders: 'Keep your elbows on the mat, close to your sides.',
+      knees: 'Stop just short of straight, and keep your knee in line with your second and third toes.'
+    },
+    easier: 'Hold the band nearer its ends so it is looser.',
+    harder: 'Take 3 seconds to return, then pause for 2 seconds with your leg out, then hold the band a little shorter.'
+  },
 
   /* --------------------- hamstrings and glutes --------------------- */
   {
@@ -564,6 +619,87 @@ export const LIBRARY = [
     easier: 'Use the lighter mini band, or no band.',
     harder: 'Lower for 3 seconds, then pause at the top, then use the stronger mini band.'
   },
+  {
+    id: 'suitcase-deadlift', name: 'Suitcase deadlift', group: 'hams', position: 'standing', load: 'bell', needs: ['bell'],
+    sides: 2, reps: [8, 12], areas: { feet: 2, shoulders: 1, knees: 1 },
+    ladder: ['slow', 'pause'], video: 'suitcase deadlift one kettlebell technique',
+    setup: [
+      'Stand the kettlebell just outside one foot, level with your ankle.',
+      'Stand with your feet hip-width apart and flat.',
+      'Let your other arm hang free.'
+    ],
+    steps: [
+      'Push your hips back, then bend your knees until you can hold the handle.',
+      'Make your back long and flat, with both shoulders level.',
+      'Push through your heels and mid-foot and stand up tall.',
+      'Push your hips back again and put the kettlebell down quietly. Finish your reps, then swap hands.'
+    ],
+    feel: 'Your glutes and the backs of your thighs. The side of your waist away from the kettlebell works to keep you upright.',
+    breathe: 'Breathe in before you lift and out as you stand.',
+    cues: ['Hips back first', 'Both shoulders level', 'Push the floor away'],
+    mistakes: ['Leaning over to one side', 'Rounding your back', 'Twisting to reach the handle', 'Shrugging the weight up'],
+    protect: {
+      feet: 'Keep the kettlebell level with your ankle so your weight stays on your heels.',
+      shoulders: 'Let the arm hang straight, with that shoulder away from your ear.',
+      knees: 'Point your knees the same way as your toes.'
+    },
+    easier: 'Use a lighter kettlebell, or do the kettlebell deadlift with both hands.',
+    harder: 'Lower for 3 seconds, then pause just above the floor.'
+  },
+  {
+    id: 'kneeling-hip-hinge', name: 'Kneeling hip hinge', group: 'hams', position: 'kneeling', load: 'bell', needs: ['mat', 'bell'],
+    sides: 1, reps: [8, 15], areas: { feet: 0, shoulders: 1, knees: 2 },
+    ladder: ['slow', 'pause', 'half'], video: 'tall kneeling hip hinge kettlebell at chest technique',
+    setup: [
+      'Fold your mat double so your knees and shins are well padded.',
+      'Kneel with your knees hip-width apart and the tops of your feet flat on the mat.',
+      'Hold the kettlebell close to your chest with two hands, elbows pointing down.'
+    ],
+    steps: [
+      'Push your hips back towards your heels and let your chest lean forwards, with a flat back.',
+      'Stop while your knees still feel comfortable, well before you sit on your heels.',
+      'Squeeze your glutes and bring your hips forwards until you are kneeling tall.',
+      'Finish without leaning back.'
+    ],
+    feel: 'Your glutes, with some work in the backs of your thighs.',
+    breathe: 'Breathe in as your hips go back and out as you come up.',
+    cues: ['Hips back, back flat', 'Squeeze your glutes to come up', 'Tops of your feet down'],
+    mistakes: ['Sitting right down on your heels', 'Rounding your back', 'Leaning back at the top', 'Tucking your toes under'],
+    protect: {
+      feet: 'The tops of your feet stay flat on the mat. Never tuck your toes.',
+      shoulders: 'Let the kettlebell rest against your chest. Your arms only steady it.',
+      knees: 'Pad your knees well, and go back only as far as they feel comfortable.'
+    },
+    easier: 'Use a lighter kettlebell or go back less far.',
+    harder: 'Take 3 seconds to go back, then pause there, then do 1.5 reps.'
+  },
+  {
+    id: 'face-down-leg-lift', name: 'Face-down leg lift', group: 'hams', position: 'lying', load: 'ankle', needs: ['mat', 'ankle'], optionalLoad: true,
+    sides: 2, reps: [10, 20], areas: { feet: 0, shoulders: 0, knees: 0 },
+    ladder: ['slow', 'pause'], video: 'prone straight leg lift ankle weight glutes technique',
+    setup: [
+      'Lie face down with your forehead on a folded towel.',
+      'Rest your arms by your sides.',
+      'Put the ankle weight on one leg and rest the tops of both feet on the mat.'
+    ],
+    steps: [
+      'Press the front of your hips into the mat.',
+      'Squeeze your glute and lift that leg a little way, keeping it straight.',
+      'Pause for a second. Your hips and lower back stay still.',
+      'Lower slowly until your foot rests on the mat. Finish your reps, then swap legs.'
+    ],
+    feel: 'Your glute, and the back of your thigh.',
+    breathe: 'Breathe out as you lift and in as you lower.',
+    cues: ['Hips stay down', 'Squeeze your glute first', 'Small and slow'],
+    mistakes: ['Lifting so high that your lower back arches', 'Rolling onto one hip', 'Bending your knee', 'Letting the leg drop'],
+    protect: {
+      feet: 'Rest the tops of your feet on the mat. Never tuck your toes.',
+      shoulders: 'Keep your arms by your sides, not above your head.',
+      knees: 'Put a folded towel just above your kneecaps if the mat feels hard.'
+    },
+    easier: 'Take the ankle weight off.',
+    harder: 'Lower for 3 seconds, then pause at the top, then build up to 20 reps.'
+  },
 
   /* ------------------------------ pull ------------------------------ */
   {
@@ -678,6 +814,34 @@ export const LIBRARY = [
     easier: 'Hold the band nearer its ends so it is looser.',
     harder: 'Take 3 seconds to return, then pause for 2 seconds with your elbows back, then hold the band a little shorter.'
   },
+  {
+    id: 'one-arm-band-row', name: 'One-arm seated band row', group: 'pull', position: 'sitting', load: 'band', needs: ['mat', 'long-band'],
+    sides: 2, reps: [10, 20], areas: { feet: 1, shoulders: 1, knees: 0 },
+    ladder: ['slow', 'pause'], video: 'seated one arm resistance band row around feet technique',
+    setup: [
+      'Check the band for small tears, and keep your shoes on.',
+      'Sit tall on the mat with your knees bent, your heels down and your toes up.',
+      'Loop the long band round both feet, under your arches. Never put it round the front of your feet.',
+      'Hold both ends in one hand with that arm straight, and rest your other hand on your thigh. Tug gently to check that the band cannot slip off.'
+    ],
+    steps: [
+      'Pull your elbow back towards your hip, without letting your chest turn.',
+      'Stop when your hand is beside your lower ribs.',
+      'Squeeze your shoulder blade back and down for a second.',
+      'Straighten your arm slowly. Finish your reps, then swap arms.'
+    ],
+    feel: 'The side and middle of your back. Your waist works to stop you turning.',
+    breathe: 'Breathe out as you pull and in as you return.',
+    cues: ['Elbow to hip', 'Chest faces forwards', 'Shoulder away from your ear'],
+    mistakes: ['Turning your body to pull', 'Leaning back', 'Shrugging', 'Band creeping towards your toes'],
+    protect: {
+      feet: 'The band presses only on the arches of your shoes. If that bothers your feet, do the half-kneeling row instead.',
+      shoulders: 'Keep your elbow low and close to your side.',
+      knees: 'Keep your knees comfortably bent.'
+    },
+    easier: 'Hold the band nearer its ends so it is looser.',
+    harder: 'Take 3 seconds to return, then pause for 2 seconds with your elbow back, then hold the band a little shorter.'
+  },
 
   /* ------------------------------ push ------------------------------ */
   {
@@ -791,6 +955,33 @@ export const LIBRARY = [
     easier: 'Hold the band nearer its ends so it is looser.',
     harder: 'Lower for 3 seconds, then pause with your upper arms on the mat, then hold the band a little shorter.'
   },
+  {
+    id: 'seated-band-press', name: 'Seated band press', group: 'push', position: 'sitting', load: 'band', needs: ['mat', 'long-band'], press: true,
+    sides: 1, reps: [10, 20], areas: { feet: 0, shoulders: 3, knees: 0 },
+    ladder: ['slow', 'pause'], video: 'seated resistance band chest press band around back technique',
+    setup: [
+      'Check the band for small tears, then sit tall on the mat with your legs in front of you and your knees a little bent.',
+      'Pass the long band round your back so that it sits flat across your shoulder blades and under your arms.',
+      'Hold one end in each hand beside your chest.',
+      'Point your elbows down and out, about 45 degrees from your body.'
+    ],
+    steps: [
+      'Press both hands forwards until your arms are straight, with your hands a little below shoulder height.',
+      'Keep your chest tall and your shoulders away from your ears.',
+      'Bring your hands back slowly until they are beside your chest.'
+    ],
+    feel: 'Your chest and the backs of your upper arms.',
+    breathe: 'Breathe out as you press and in as you return.',
+    cues: ['Elbows about 45 degrees from your body', 'Hands below your shoulders', 'Sit tall'],
+    mistakes: ['Pressing upwards', 'Shrugging', 'Elbows straight out to the sides', 'Letting the band pull your arms back fast'],
+    protect: {
+      feet: 'No weight goes through your feet.',
+      shoulders: 'Stop when your elbows are just behind your body. Leave at least 48 hours between pressing days.',
+      knees: 'Keep your knees a little bent and relaxed.'
+    },
+    easier: 'Hold the band nearer its ends so it is looser. If sitting tall is hard, sit on a folded towel.',
+    harder: 'Take 3 seconds to return, then pause with your hands by your chest, then hold the band a little shorter.'
+  },
 
   /* ------------------------------ core ------------------------------ */
   {
@@ -845,6 +1036,60 @@ export const LIBRARY = [
     },
     easier: 'Hold for 10 seconds, rest, and repeat.',
     harder: 'Hold for longer. Then, without moving, try to pull your elbows towards your knees.'
+  },
+  {
+    id: 'side-plank-lift', name: 'Side plank from the knees', group: 'core', position: 'lying', load: 'body', needs: ['mat'],
+    sides: 2, reps: [6, 12], areas: { feet: 0, shoulders: 2, knees: 1 },
+    ladder: ['slow', 'pause'], video: 'side plank from knees hip lift technique',
+    setup: [
+      'Lie on your side with your knees bent and your feet behind you.',
+      'Prop yourself up on your forearm, with your elbow right under your shoulder.',
+      'Rest your top hand on your hip.'
+    ],
+    steps: [
+      'Push your forearm into the mat so your shoulder moves away from your ear.',
+      'Lift your hips until your shoulders, hips and knees make one straight line.',
+      'Pause for a second.',
+      'Lower slowly until your hip just touches the mat. Finish your reps, then swap sides.'
+    ],
+    feel: 'The side of your waist nearest the mat, with some work in your shoulder and hip.',
+    breathe: 'Breathe out as you lift and in as you lower.',
+    cues: ['Elbow under your shoulder', 'One straight line, shoulders to knees', 'Push the floor away'],
+    mistakes: ['Sinking down into your shoulder', 'Hips drifting backwards', 'Rolling forwards', 'Holding your breath'],
+    protect: {
+      feet: 'Your feet only rest on the mat.',
+      shoulders: 'This puts weight through one shoulder. If it bothers you, stop and do lying knee drops instead.',
+      knees: 'Fold the mat double under your lower knee.'
+    },
+    easier: 'Lift only a little way, or do lying knee drops.',
+    harder: 'Lower for 3 seconds, then pause for 2 seconds at the top.'
+  },
+  {
+    id: 'knee-drops', name: 'Lying knee drops', group: 'core', position: 'lying', load: 'body', needs: ['mat'],
+    sides: 2, reps: [6, 12], areas: { feet: 0, shoulders: 0, knees: 0 },
+    ladder: ['slow', 'pause'], video: 'lying bent knee side to side drops obliques technique',
+    setup: [
+      'Lie on your back with your arms out low to the sides, palms down.',
+      'Lift your legs so your hips and knees are bent to 90 degrees.',
+      'Keep your knees together and press your lower back gently into the mat.'
+    ],
+    steps: [
+      'Let both knees go slowly over to one side.',
+      'Stop before your other shoulder starts to lift, even if that is only a little way.',
+      'Use your waist to bring your knees back to the middle.',
+      'Then do the other side.'
+    ],
+    feel: 'Both sides of your waist.',
+    breathe: 'Breathe in as your knees go over and out as you bring them back.',
+    cues: ['Both shoulders stay down', 'Knees together', 'Slow both ways'],
+    mistakes: ['Going so far that a shoulder lifts', 'Letting your knees fall', 'Pushing with your hands', 'Holding your breath'],
+    protect: {
+      feet: 'No weight goes through your feet.',
+      shoulders: 'Keep your arms low, well below shoulder height.',
+      knees: 'Keep your knees comfortably bent. A folded towel between them can help.'
+    },
+    easier: 'Rest your feet on the mat and roll your knees from there.',
+    harder: 'Take 3 seconds to go over, then hold for 2 seconds at the side.'
   },
 
   /* ------------------------- shoulder health ------------------------- */
@@ -984,6 +1229,33 @@ export const LIBRARY = [
     },
     easier: 'Keep your chest down and lift only your hands.',
     harder: 'Hold for up to 5 seconds each time.'
+  },
+  {
+    id: 'side-lying-reverse-fly', name: 'Side-lying reverse fly', group: 'shoulder', position: 'lying', load: 'dumbbell', needs: ['mat', 'dumbbell'], optionalLoad: true,
+    sides: 2, reps: [10, 20], areas: { feet: 0, shoulders: 1, knees: 0 },
+    ladder: ['slow', 'pause'], video: 'side lying reverse fly light dumbbell technique',
+    setup: [
+      'Lie on your side with your head on a folded towel, your knees bent and your lower hand under your cheek.',
+      'Start with an empty hand. Once that is easy, hold the light dumbbell in your top hand.',
+      'Reach your top arm out in front of your chest, a little below shoulder height, with your elbow soft.'
+    ],
+    steps: [
+      'Draw your shoulder blade back, then lift your arm in a wide arc.',
+      'Stop when your hand points at the ceiling.',
+      'Pause for a second.',
+      'Lower slowly. Finish your reps, then roll over and swap arms.'
+    ],
+    feel: 'The back of your top shoulder, and between your shoulder blades.',
+    breathe: 'Breathe out as you lift and in as you lower.',
+    cues: ['Shoulder away from your ear', 'Elbow soft and still', 'Stop at the ceiling'],
+    mistakes: ['Rolling your body backwards', 'Letting the arm drift up towards your head', 'Shrugging', 'Lifting fast'],
+    protect: {
+      feet: 'No weight goes through your feet.',
+      shoulders: 'It should feel light. If lying on one side bothers that shoulder, do the band pull-apart instead.',
+      knees: 'Rest your knees on top of each other, comfortably bent.'
+    },
+    easier: 'Do it with an empty hand.',
+    harder: 'Lower for 3 seconds, then pause for 2 seconds at the top, then hold the light dumbbell.'
   }
 ];
 

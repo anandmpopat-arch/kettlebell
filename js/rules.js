@@ -51,18 +51,18 @@ export function formFor(x, ctx) {
 }
 
 /* the only exercises in the lighter workout D: rows, bridges, lying ankle-weight work, shoulder health and core */
-export const LIGHT_DAY = new Set(['one-arm-row', 'two-hand-row', 'half-kneeling-row', 'seated-band-row',
+export const LIGHT_DAY = new Set(['one-arm-row', 'two-hand-row', 'half-kneeling-row', 'seated-band-row', 'one-arm-band-row',
   'glute-bridge', 'single-leg-bridge', 'heel-bridge',
-  'straight-leg-raise', 'knee-extension-towel', 'leg-curl', 'side-lying-leg-raise',
-  'band-pull-apart', 'band-external-rotation', 'side-lying-external-rotation', 'face-down-squeeze',
-  'dead-bug', 'knee-plank']);
+  'straight-leg-raise', 'knee-extension-towel', 'leg-curl', 'side-lying-leg-raise', 'face-down-leg-lift',
+  'band-pull-apart', 'band-external-rotation', 'side-lying-external-rotation', 'side-lying-reverse-fly', 'face-down-squeeze',
+  'dead-bug', 'knee-drops', 'knee-plank', 'side-plank-lift']);
 
 const isLeg = x => x.group === 'quads' || x.group === 'hams';
 
 /* is the kit for it switched on? */
 export function hasKit(x, kit) {
   const have = {
-    bell: kit.bells.length > 0 || x.optionalLoad, ankle: kit.ankle > 0 || x.optionalLoad, dumbbell: kit.dumbbell > 0,
+    bell: kit.bells.length > 0 || x.optionalLoad, ankle: kit.ankle > 0 || x.optionalLoad, dumbbell: kit.dumbbell > 0 || x.optionalLoad,
     mat: kit.mat, wall: kit.wall, towel: kit.towel, anchor: kit.anchor,
     'long-band': kit.long, 'mini-band': kit.mini.length > 0, band: kit.long || kit.mini.includes(1)
   };
@@ -76,7 +76,7 @@ function areaAllows(x, form, area, score) {
   if (how === 'out') return false;
   const down = form.position !== 'standing';
   if (area !== 'shoulders') return down && load === 1;
-  if (x.press) return down && x.sides === 1 && x.load !== 'body';      /* both arms share a light load */
+  if (x.press) return form.position === 'lying' && x.sides === 1 && x.load !== 'body';      /* both arms share a light load, and the floor stops the elbows */
   return load === 1 || (down && load === 2 && x.load !== 'body');
 }
 

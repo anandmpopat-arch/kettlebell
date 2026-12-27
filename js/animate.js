@@ -62,6 +62,7 @@ export const FOOT_TEXT = {
   laces: 'Tops of your feet down',
   half: 'Front foot flat, top of the back foot down',
   arch: 'Band under your arches',
+  'arch-one': 'Band under your arch',
   none: 'No weight on your feet'
 };
 
@@ -82,7 +83,7 @@ export function footSvg(kind) {
     `<path d="M9 40.4L28 37.4" stroke="${INK.sole}" stroke-width="4" stroke-linecap="round"/><path d="M1 49.5H39" stroke="${INK.weight}" stroke-width="4" stroke-linecap="round"/>`;
   const body = {
     flat: base + fill(31, 62, INK.weight), one: base + fill(31, 62, INK.weight), heel: base + fill(44, 62, INK.weight),
-    arch: base + fill(32, 41, INK.band), none: `<path d="${SOLE}" fill="#eef1f4" stroke="#9aa5b1" stroke-width="2.2" stroke-dasharray="4 3.5"/>`,
+    arch: base + fill(32, 41, INK.band), 'arch-one': base + fill(32, 41, INK.band), none: `<path d="${SOLE}" fill="#eef1f4" stroke="#9aa5b1" stroke-width="2.2" stroke-dasharray="4 3.5"/>`,
     laces: topDown, half: `<g transform="translate(8 0) scale(.6)">${base}${fill(31, 62, INK.weight)}</g><g transform="translate(3 21) scale(.84)">${topDown}</g>`
   }[kind];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 64" aria-hidden="true">${body}</svg>`;

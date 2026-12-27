@@ -12,9 +12,10 @@ import { byId } from './library.js';
   tempo   seconds to lower, pause, lift and settle in one normal rep
   first   does the rep start by going down or up?
   pause   where the pause goes when it is added
+  slow    what takes longer when the lowering is slowed down, for moves where nothing is lowered
   start   the first weight to try, in kg
   swap    seconds to change sides
-  side    which words say the side: arm, leg, stand (the leg you stand on) or front (the foot in front)
+  side    which words say the side: arm, hand, leg, stand (the leg you stand on), front (the foot in front) or down (the side you lie on)
 */
 const down = [2, 0, 1, 1], up = [2, 1, 1, 0], squeeze = [2, 2, 1, 0];
 const low = 'at the bottom', high = 'at the top';
@@ -29,6 +30,8 @@ export const PACE = {
   'knee-extension-towel': { tempo: squeeze, first: 'up', pause: high, side: 'leg' },
   'wall-squat': { tempo: down, first: 'down', pause: low, start: 4 },
   'seated-leg-lift': { tempo: up, first: 'up', pause: high, start: 0, side: 'leg' },
+  'suitcase-squat': { tempo: down, first: 'down', pause: low, start: 6, side: 'hand', swap: 8 },
+  'band-leg-press': { tempo: up, first: 'up', pause: 'with your leg out', slow: 'to return', side: 'leg', swap: 10 },
   'deadlift': { tempo: down, first: 'up', pause: 'just above the floor', start: 12 },
   'romanian-deadlift': { tempo: down, first: 'down', pause: low, start: 8 },
   'single-leg-rdl-wall': { tempo: down, first: 'down', pause: low, start: 0, side: 'stand' },
@@ -39,21 +42,29 @@ export const PACE = {
   'romanian-deadlift-staggered': { tempo: down, first: 'down', pause: low, start: 6, side: 'front' },
   'heel-bridge': { tempo: up, first: 'up', pause: high },
   'clamshell': { tempo: up, first: 'up', pause: high, side: 'leg', swap: 10 },
+  'suitcase-deadlift': { tempo: down, first: 'up', pause: 'just above the floor', start: 8, side: 'hand', swap: 8 },
+  'kneeling-hip-hinge': { tempo: down, first: 'down', pause: 'with your hips back', slow: 'to go back', start: 6 },
+  'face-down-leg-lift': { tempo: up, first: 'up', pause: high, side: 'leg' },
   'one-arm-row': { tempo: up, first: 'up', pause: high, start: 6, side: 'arm' },
   'two-hand-row': { tempo: up, first: 'up', pause: high, start: 8 },
   'half-kneeling-row': { tempo: up, first: 'up', pause: high, start: 6, side: 'arm' },
-  'seated-band-row': { tempo: up, first: 'up', pause: 'with your elbows back' },
+  'seated-band-row': { tempo: up, first: 'up', pause: 'with your elbows back', slow: 'to return' },
+  'one-arm-band-row': { tempo: up, first: 'up', pause: 'with your elbow back', slow: 'to return', side: 'arm' },
   'floor-press': { tempo: down, first: 'up', pause: 'with your upper arm on the mat', start: 4, side: 'arm', swap: 8 },
   'knee-push-up': { tempo: down, first: 'down', pause: low },
   'two-hand-floor-press': { tempo: down, first: 'up', pause: 'just above your chest', start: 6 },
   'band-floor-press': { tempo: down, first: 'up', pause: 'with your upper arms on the mat' },
+  'seated-band-press': { tempo: down, first: 'up', pause: 'with your hands by your chest', slow: 'to return' },
   'dead-bug': { tempo: [2, 0, 2, 0], first: 'down', pause: 'with the leg out', alternate: true },
   'knee-plank': {},
-  'band-pull-apart': { tempo: up, first: 'up', pause: 'with the band on your chest' },
-  'band-external-rotation': { tempo: up, first: 'up', pause: 'at the widest point' },
+  'side-plank-lift': { tempo: up, first: 'up', pause: high, side: 'down', swap: 10 },
+  'knee-drops': { tempo: [2, 0, 2, 0], first: 'down', pause: 'at the side', slow: 'to go over', alternate: true },
+  'band-pull-apart': { tempo: up, first: 'up', pause: 'with the band on your chest', slow: 'to return' },
+  'band-external-rotation': { tempo: up, first: 'up', pause: 'at the widest point', slow: 'to return' },
   'side-lying-external-rotation': { tempo: [3, 1, 1, 0], first: 'up', pause: high, side: 'arm', swap: 10 },
-  'band-face-pull': { tempo: up, first: 'up', pause: 'with your elbows back' },
-  'face-down-squeeze': { tempo: squeeze, first: 'up', pause: high }
+  'band-face-pull': { tempo: up, first: 'up', pause: 'with your elbows back', slow: 'to return' },
+  'face-down-squeeze': { tempo: squeeze, first: 'up', pause: high },
+  'side-lying-reverse-fly': { tempo: up, first: 'up', pause: high, side: 'arm', swap: 10 }
 };
 
 /* ---------- weights ---------- */
@@ -102,7 +113,7 @@ export function loadsFor(x, kit) {
   if (x.load === 'pair') return pairs(kit.bells);
   if (x.load === 'bell') return x.optionalLoad ? ['', ...one] : one;
   if (x.load === 'ankle') return kit.ankle ? ['', 'a' + kit.ankle] : [''];
-  if (x.load === 'dumbbell') return kit.dumbbell ? ['d' + kit.dumbbell] : [];
+  if (x.load === 'dumbbell') return [...(x.optionalLoad ? [''] : []), ...(kit.dumbbell ? ['d' + kit.dumbbell] : [])];
   if (x.load === 'mini-band') return kit.mini.map(m => 'm' + m);
   if (x.load === 'band') return kit.long ? ['l'] : kit.mini.includes(1) && !x.needs.includes('long-band') ? ['m1'] : [];
   return [''];
@@ -298,7 +309,7 @@ export function loadWords(code) {
 
 export function stepWords(x, step) {
   const p = PACE[x.id];
-  if (step === 'slow') return `Lower for ${tempoFor(x, 'slow').lower} seconds`;
+  if (step === 'slow') return p.slow ? `Take ${tempoFor(x, 'slow').lower} seconds ${p.slow}` : `Lower for ${tempoFor(x, 'slow').lower} seconds`;
   if (step === 'pause') return `Pause for ${tempoFor(x, 'pause').pause} seconds ${p.pause}`;
   if (step === 'half') return p.first === 'down' ? '1.5 reps: down, half-way up, down, up' : '1.5 reps: up, half-way down, up, down';
   if (step === 'longer') return 'Longer hold';
@@ -313,5 +324,5 @@ export function sideWords(x, side) {
   if (!side || x.sides === 1) return '';
   const p = PACE[x.id], s = side === 'L' ? 'Left' : 'Right';
   if (p.alternate) return '';
-  return { arm: `${s} arm`, leg: `${s} leg`, stand: `Stand on ${s.toLowerCase()} leg`, front: `${s} foot in front` }[p.side];
+  return { arm: `${s} arm`, hand: `${s} hand`, down: `${s} side down`, leg: `${s} leg`, stand: `Stand on ${s.toLowerCase()} leg`, front: `${s} foot in front` }[p.side];
 }
