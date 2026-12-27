@@ -29,7 +29,7 @@ svg { display: block; } .icon { width: 24px; height: 24px; flex: none; }
 .nav { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px -6px; } .nav h1 { font-size: 26px; }
 .lead { margin: 0 2px 14px; color: var(--soft); }
 .card { background: var(--card); border-radius: 20px; padding: 18px; margin: 0 0 14px; }
-.card > * + * { margin-top: 10px; }
+.card > * + *, .half > * + * { margin-top: 10px; }
 .card.tint { background: var(--sky); } .card.warn { background: var(--cream); }
 .card.row { display: flex; align-items: center; gap: 14px; justify-content: space-between; } .card.row > * { margin: 0; }
 .soft { color: var(--soft); font-size: 15px; } .tint .soft { color: #465361; }
