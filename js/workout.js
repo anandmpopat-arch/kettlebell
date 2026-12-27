@@ -12,6 +12,7 @@ import { h, icon, sheet, ask, toast, minSec, plural, dayName, listWords } from '
 import { nameOf, inText, areaName, drawingOf, pictureOpts, bigLoad, howWords, spoken, alternating } from './words.js';
 import { guideSheet } from './guide.js';
 import { swapSheet, choiceRow } from './swap.js';
+import { device, isPad } from './device.js';
 
 /* a workout left for longer than this, or until another day, can be saved but not carried on */
 const TOO_OLD = 3 * 36e5;
@@ -68,7 +69,9 @@ const notes = (l, it) => {
 };
 
 /* long names get slightly smaller letters, so they never need a third line */
-const heading = id => h`<h1 class="${nameOf(id).length > 26 ? 'long' : ''}">${nameOf(id)}</h1>`;
+/* on an iPad a word with a hyphen stays on one line (css/pad.css) */
+const whole = name => isPad ? name.split(/(\S+-\S+)/).map((words, i) => i % 2 ? h`<span>${words}</span>` : words) : name;
+const heading = id => h`<h1 class="${nameOf(id).length > 26 ? 'long' : ''}">${whole(nameOf(id))}</h1>`;
 
 function mainHtml(l) {
   const { type } = l.at, it = current(l);
@@ -346,7 +349,7 @@ export const workout = {
     tapped = false;
     timer = setInterval(beat, 200);
     document.addEventListener('visibilitychange', seen); window.addEventListener('pagehide', seen);
-    if (!sound.canStayAwake()) toast("This phone can't keep the screen on by itself. In the phone's Settings, set Auto-Lock to 5 minutes while you train.", { seconds: 9 });
+    if (!sound.canStayAwake()) toast(`This ${device} can't keep the screen on by itself. In the ${device}'s Settings, set Auto-Lock to 5 minutes while you train.`, { seconds: 9 });
   },
   leave() {
     const l = live(), was = open;

@@ -8,6 +8,7 @@ import { exportBackup, importBackup } from './backup.js';
 import { VERSION } from './version.js';
 import { science, safety } from './pages.js';
 import { QUOTES, removed, bringBack } from './quote-screen.js';
+import { isPad, device, silence } from './device.js';
 
 const DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
 /* anything about the kit changes today's suggestion straight away */
@@ -21,24 +22,24 @@ function view([page]) {
   const { kit: k, settings: s, ex, backup } = app.state, off = LIBRARY.filter(x => ex[x.id]?.off);
   const heavy = (part, name) => h`<div class="kit-row"><span><b>${name}</b><small>${k[part].kg} kg each</small></span><button class="link" data-do="weigh" data-k="${part}" aria-label="Change the weight of the ${name.toLowerCase()}">Edit</button>${lone(name, k[part].on, `data-change="part" data-k="${part}"`)}</div>`;
   return h`<header class="head"><h1>Settings</h1></header>
-    <section class="card"><h2>Kettlebells</h2><p class="soft">Only the ones switched on are used.</p>
+    <div class="cols settings"><div><section class="card"><h2>Kettlebells</h2><p class="soft">Only the ones switched on are used.</p>
       ${k.bells.map((b, i) => h`<div class="kit-row"><span><b>${b.kg} kg</b></span><button class="link" data-do="edit" data-i="${i}" aria-label="Edit the ${b.kg} kg kettlebell">Edit</button>${lone(`${b.kg} kg kettlebell`, b.on, `data-change="bell" data-i="${i}"`)}</div>`)}
       <button class="btn quiet" data-do="add">${icon('plus')} Add a kettlebell</button></section>
     <section class="card"><h2>Other kit</h2>${heavy('ankle', 'Ankle weights')}${heavy('dumbbell', 'Light dumbbells')}
       ${[['miniLight', 'Lighter mini band'], ['miniStrong', 'Stronger mini band'], ['long', 'Long band'], ['mat', 'Mat'], ['towel', 'Towel to roll up'], ['wall', 'Solid wall to lean on']].map(([key, name]) => toggle(name, k[key], `data-change="kit" data-k="${key}"`))}
-      ${toggle('Solid band anchor', k.anchor, 'data-change="anchor"', 'Adds the long-band face pull. Never use the railing.')}</section>
-    <section class="card"><h2>Sound</h2>${pressed('During a workout', 'sound', [['beeps', 'Beeps'], ['voice', 'Voice too'], ['quiet', 'Quiet']], s.sound)}
+      ${toggle('Solid band anchor', k.anchor, 'data-change="anchor"', 'Adds the long-band face pull. Never use the railing.')}</section></div>
+    <div><section class="card"><h2>Sound</h2>${pressed('During a workout', 'sound', [['beeps', 'Beeps'], ['voice', 'Voice too'], ['quiet', 'Quiet']], s.sound)}
       <p class="soft">${{ beeps: 'Beeps for the last three seconds and the start of each set.', voice: 'Beeps, plus a voice that says what comes next.', quiet: 'No sound. The screen flashes instead.' }[s.sound]}</p>
-      ${s.sound === 'quiet' ? '' : h`${toggle('Ignore the silent switch', s.overSilent, 'data-change="silent"', s.overSilent ? 'This may pause your music.' : 'Music keeps playing, but the silent switch also silences the beeps.')}<button class="btn quiet" data-do="test">Play a test</button>`}</section>
+      ${s.sound === 'quiet' ? '' : h`${toggle(`Ignore ${silence}`, s.overSilent, 'data-change="silent"', s.overSilent ? 'This may pause your music.' : `Music keeps playing, but ${silence} also silences the beeps.`)}<button class="btn quiet" data-do="test">Play a test</button>`}</section>
     ${quoteCard()}
     <section class="card"><h2>About you</h2>${pressed('Shoulder that needs extra care', 'side', [['left', 'Left'], ['right', 'Right'], ['', 'Neither']], s.side)}
       <fieldset class="chips days"><legend>Usual HIIT days (optional)</legend>${DAYS.map(([d, name]) => h`<button data-do="day" data-d="${d}" aria-pressed="${s.hiitDays.includes(d) ? 'true' : 'false'}">${name}</button>`)}</fieldset>
       ${s.hiitDays.length ? toggle('HIIT usually includes pressing', s.hiitPress, 'data-change="hiitPress"', 'If on, pressing is left out for the 48 hours before those days.') : h`<p class="soft">Pick your days to keep pressing 48 hours clear of them. You still log each HIIT session on Today.</p>`}</section>
     ${off.length ? h`<section class="card"><h2>Turned off</h2>${off.map(x => h`<div class="kit-row"><a href="#/exercises/${x.id}"><b>${x.name}</b></a><button class="link" data-do="on" data-id="${x.id}">Turn on</button></div>`)}</section>` : ''}
-    <section class="card"><h2>Backup</h2><p>${backup.last ? `Last backup: ${fullDate(backup.last)}.` : 'No backup yet.'} Your history is only on this phone, and deleting the app icon can delete it.</p>
+    <section class="card"><h2>Backup</h2><p>${backup.last ? `Last backup: ${fullDate(backup.last)}.` : 'No backup yet.'} Your history is only on this ${device}${isPad ? ', separate from your phone' : ''}, and deleting the app icon can delete it.</p>
       <div class="stack"><button class="btn" data-do="backup">${icon('save')} Back up now</button><label class="btn quiet file">Bring back a backup<input type="file" accept=".json,application/json,text/plain" data-change="restore"></label></div></section>
     <section class="card links">${link('science', 'Why this works')}${link('safety', 'Safety rules')}</section>
-    <section class="card"><h2>App</h2><p>Version ${VERSION}. ${app.offline ? 'Ready to use without the internet.' : 'Not ready to use without the internet yet.'}</p><div class="stack"><button class="btn quiet" data-do="check">Check for an update</button></div><p class="soft">Updating never touches your history.</p></section>`;
+    <section class="card"><h2>App</h2><p>Version ${VERSION}. ${app.offline ? 'Ready to use without the internet.' : 'Not ready to use without the internet yet.'}</p><div class="stack"><button class="btn quiet" data-do="check">Check for an update</button></div><p class="soft">Updating never touches your history.</p></section></div></div>`;
 }
 
 function quoteCard() {

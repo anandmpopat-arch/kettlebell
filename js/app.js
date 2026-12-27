@@ -9,6 +9,7 @@ import { exercises } from './exercises.js';
 import { progress } from './progress.js';
 import { settings } from './settings.js';
 import { exportBackup } from './backup.js';
+import { device } from './device.js';
 
 const SCREENS = { today, plan, quote: quoteScreen, summary, workout, exercises, progress, settings };
 const TABS = [['today', 'Today'], ['exercises', 'Exercises'], ['progress', 'Progress'], ['settings', 'Settings']];
@@ -22,7 +23,7 @@ let shown = null, stop = () => {}, hash = '';
 /* finds the same button again after the screen has been drawn afresh, so keyboard and VoiceOver users keep their place */
 const mark = el => el && main.contains(el) ? [...el.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('') : '';
 
-const trouble = { title: 'Problem', view: () => h`<header class="head"><h1>Something went wrong</h1></header><section class="card main"><p>Your history is still on this phone. Please close the app fully and open it again.</p><div class="stack"><button class="btn" data-do="again">Try again</button><button class="btn quiet" data-do="backup">Back up my history</button></div></section>`, actions: { again() { location.replace('./'); }, backup: exportBackup } };
+const trouble = { title: 'Problem', view: () => h`<header class="head"><h1>Something went wrong</h1></header><section class="card main"><p>Your history is still on this ${device}. Please close the app fully and open it again.</p><div class="stack"><button class="btn" data-do="again">Try again</button><button class="btn quiet" data-do="backup">Back up my history</button></div></section>`, actions: { again() { location.replace('./'); }, backup: exportBackup } };
 
 function draw({ same } = {}) {
   const [name, ...params] = location.hash.replace(/^#\/?/, '').split('/'), screen = SCREENS[name] || today;

@@ -32,8 +32,8 @@ export const videoButton = x => h`<a class="btn quiet" href="${videoSearch(x)}" 
 /* first = the drawing to show at the top (for example the kneeling version); the others follow at the end */
 export function guideHtml(x, settings, { first = x.id, variants = true } = {}) {
   const others = variants ? [x.id, ...Object.keys(VARIANTS).filter(id => MOVES[id].variantOf === x.id)].filter(id => id !== first) : [];
-  return h`<div class="guide">
-    ${VARIANTS[first] ? h`<p class="tag">${VARIANTS[first]}</p>` : ''}${pictures(first, x.name)}
+  return h`<div class="guide"><div class="look">
+    ${VARIANTS[first] ? h`<p class="tag">${VARIANTS[first]}</p>` : ''}${pictures(first, x.name)}</div><div class="text">
     <section class="cues"><h3>Three things to remember</h3>${list('ol', x.cues)}</section>
     <section><h3>Set-up</h3>${list('ol', x.setup)}</section>
     <section><h3>Movement</h3>${list('ol', x.steps)}</section>
@@ -44,7 +44,7 @@ export function guideHtml(x, settings, { first = x.id, variants = true } = {}) {
     <section class="two"><div><h3>Easier</h3><p>${x.easier}</p></div><div><h3>Harder</h3><p>${x.harder}</p></div></section>
     ${others.map(id => h`<section><h3>${VARIANTS[id] || 'The usual version'}</h3>${pictures(id, x.name)}</section>`)}
     <ul class="key" aria-label="What the colours mean"><li><i style="background:#f2640c"></i>Kettlebell</li><li><i style="background:#ffc42e"></i>Band</li><li><i style="background:#7a1fd1"></i>Direction of movement</li><li><i style="background:#0f9d4f"></i>Where the weight sits on your foot</li></ul>
-  </div>`;
+  </div></div>`;
 }
 
 export function guideSheet(x, settings, first) {

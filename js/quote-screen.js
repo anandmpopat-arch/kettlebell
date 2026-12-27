@@ -69,10 +69,10 @@ function onward() {
 
 const look = () => { if (document.visibilityState === 'visible' && Date.now() - since >= STAYS) onward(); };
 
-/* the largest letters with which everything fits the screen and no word is broken */
+/* the largest letters with which everything fits the screen and no word is broken; an iPad has room for larger ones */
 function fit() {
-  const el = document.querySelector('.quote'), words = el.querySelector('blockquote'), n = quote.quote.length;
-  for (let size = n < 60 ? 44 : n < 110 ? 38 : 34; size > 12; size--) {
+  const el = document.querySelector('.quote'), words = el.querySelector('blockquote'), n = quote.quote.length, by = matchMedia('(min-width: 700px) and (min-height: 521px)').matches ? 1.6 : 1;
+  for (let size = Math.round((n < 60 ? 44 : n < 110 ? 38 : 34) * by); size > 12; size--) {
     words.style.fontSize = size + 'px';
     if (el.scrollHeight <= el.clientHeight && words.scrollWidth <= words.clientWidth) return;
   }

@@ -184,7 +184,7 @@ function view([id]) {
   const week = H.weekOf(now), thisWeek = s.log.filter(w => H.weekOf(w.end) === week).length, weeks = H.weeksSoFar(s, now);
   return h`${head}<section class="card stats"><p><b>${s.log.length}</b>${s.log.length === 1 ? 'workout' : 'workouts'}</p><p><b>${thisWeek}</b>this week</p><p><b>${s.hiit.length}</b>${s.hiit.length === 1 ? 'HIIT session' : 'HIIT sessions'}</p></section>
     ${weeks > 12 ? h`<fieldset class="seg white"><legend class="hide">How far back</legend>${[[false, 'Last 12 weeks'], [true, weeks > LONGEST ? 'Last 2 years' : 'Since the start']].map(([v, text]) => h`<button data-do="span" data-v="${v ? 1 : 0}" aria-pressed="${long === v ? 'true' : 'false'}">${text}</button>`)}</fieldset>` : ''}
-    ${doneCard(now)}${s.log.length ? h`${exerciseCard(now)}${setsCard(now)}${scoresCard(now)}` : ''}${pastCard()}`;
+    <div class="cols charts"><div>${doneCard(now)}${s.log.length ? exerciseCard(now) : ''}</div><div>${s.log.length ? h`${setsCard(now)}${scoresCard(now)}` : ''}</div></div>${pastCard()}`;
 }
 
 const DRAW = { days: drawDays, exercise: drawExercise, sets: drawSets, scores: drawScores };
